@@ -1,0 +1,22 @@
+# Agent OS-compatible policy for the Entra + Nuggets demo
+# Defines operational constraints (capability sandbox, rate limits)
+
+capabilities:
+  allowed:
+    - read_data_record
+    - query_data_status
+    - validate_data_entry
+    - write_data_record  # Allowed by toolkit, will be denied by Nuggets delegation
+
+  denied:
+    - delete_data_records
+    - modify_system_config
+    - export_all_data
+
+rate_limits:
+  default:
+    max_per_minute: 10
+    window_seconds: 60
+
+risk_thresholds:
+  max_risk_score: 0.8
