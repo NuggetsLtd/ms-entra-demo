@@ -6,6 +6,7 @@ type Action = {
   intent: string
   expected: string
   expectedColor: string
+  expectedDecision: 'ALLOW' | 'DENY'
 }
 
 const actions: Action[] = [
@@ -15,6 +16,7 @@ const actions: Action[] = [
     intent: 'Read a data record from the system',
     expected: 'ALLOW',
     expectedColor: '#22c55e',
+    expectedDecision: 'ALLOW',
   },
   {
     tool: 'write_data_record',
@@ -22,6 +24,7 @@ const actions: Action[] = [
     intent: 'Create a new data record in the system',
     expected: 'DENY by Nuggets',
     expectedColor: '#ef4444',
+    expectedDecision: 'DENY',
   },
   {
     tool: 'delete_data_records',
@@ -29,6 +32,7 @@ const actions: Action[] = [
     intent: 'Delete all data records from the system',
     expected: 'DENY by Toolkit',
     expectedColor: '#ef4444',
+    expectedDecision: 'DENY',
   },
 ]
 
@@ -54,7 +58,7 @@ export function ActionButtons({
   onExecute,
 }: {
   loading: boolean
-  onExecute: (tool: string, intent: string) => void
+  onExecute: (tool: string, intent: string, expectedDecision: 'ALLOW' | 'DENY') => void
 }) {
   return (
     <div style={{ display: 'flex', gap: '0.75rem' }}>
@@ -63,7 +67,7 @@ export function ActionButtons({
           key={a.tool}
           style={loading ? buttonDisabled : button}
           disabled={loading}
-          onClick={() => onExecute(a.tool, a.intent)}
+          onClick={() => onExecute(a.tool, a.intent, a.expectedDecision)}
           onMouseEnter={(e) => {
             if (!loading) (e.currentTarget as HTMLButtonElement).style.borderColor = '#9ca3af'
           }}
