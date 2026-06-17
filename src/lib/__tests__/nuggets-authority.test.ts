@@ -10,6 +10,7 @@ describe('buildAuthorityRequest', () => {
       delegation_id: '42',
       agent_proof: 'signed.jws.proof',
       parameters_hash: 'abc123',
+      nonce: 'nonce-1',
       intent: 'Read a data record from the system',
     })
 
@@ -21,6 +22,8 @@ describe('buildAuthorityRequest', () => {
     expect(req.action?.parameters_hash).toBe('abc123')
     expect(req.action?.intent).toBe('Read a data record from the system')
     expect(req.action?.timestamp).toBeDefined()
+    // nonce must be carried into the action so it can match the agent_proof
+    expect(req.action?.nonce).toBe('nonce-1')
   })
 
   it('handles optional fields', () => {
@@ -30,6 +33,7 @@ describe('buildAuthorityRequest', () => {
       controller_id: 'did:nuggets:oidc:org-1',
       agent_proof: 'proof',
       parameters_hash: 'hash',
+      nonce: 'nonce-1',
     })
 
     expect(req.delegation_id).toBeUndefined()
@@ -46,6 +50,7 @@ describe('buildAuthorityRequest', () => {
       delegation_token: 'jwt.token.here',
       agent_proof: 'proof',
       parameters_hash: 'hash',
+      nonce: 'nonce-1',
     })
 
     expect(req.delegation_token).toBe('jwt.token.here')

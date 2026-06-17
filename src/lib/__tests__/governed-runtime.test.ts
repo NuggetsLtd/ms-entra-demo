@@ -27,6 +27,7 @@ describe('executeGovernedAction', () => {
       delegation_id: '42',
       agent_proof: 'proof',
       parameters_hash: 'hash',
+      nonce: 'n',
     })
 
     expect(result.outcome).toBe('DENY')
@@ -49,7 +50,7 @@ describe('executeGovernedAction', () => {
       controller_id: 'did:nuggets:oidc:org-1',
       delegation_id: '42',
       agent_proof: 'proof',
-      action: { tool: 'write_data_record', parameters_hash: 'hash', timestamp: '2026-01-01T00:00:00Z' }
+      action: { tool: 'write_data_record', parameters_hash: 'hash', timestamp: '2026-01-01T00:00:00Z', nonce: 'n' }
     })
     vi.mocked(nuggets.evaluateAuthority).mockResolvedValue({
       decision: 'DENY',
@@ -66,6 +67,7 @@ describe('executeGovernedAction', () => {
       delegation_id: '42',
       agent_proof: 'proof',
       parameters_hash: 'hash',
+      nonce: 'n',
     })
 
     expect(result.outcome).toBe('DENY')
@@ -87,7 +89,7 @@ describe('executeGovernedAction', () => {
       controller_id: 'did:nuggets:oidc:org-1',
       delegation_id: '42',
       agent_proof: 'proof',
-      action: { tool: 'read_data_record', parameters_hash: 'hash', timestamp: '2026-01-01T00:00:00Z' }
+      action: { tool: 'read_data_record', parameters_hash: 'hash', timestamp: '2026-01-01T00:00:00Z', nonce: 'n' }
     })
     vi.mocked(nuggets.evaluateAuthority).mockResolvedValue({
       decision: 'ALLOW',
@@ -104,6 +106,7 @@ describe('executeGovernedAction', () => {
       delegation_id: '42',
       agent_proof: 'proof',
       parameters_hash: 'hash',
+      nonce: 'n',
     })
 
     expect(result.outcome).toBe('ALLOW')
@@ -128,6 +131,7 @@ describe('executeGovernedAction', () => {
       controller_id: 'did:nuggets:oidc:org-1',
       agent_proof: 'proof',
       parameters_hash: 'hash',
+      nonce: 'n',
     })
 
     expect(result.explanation).toBeTruthy()
@@ -144,7 +148,7 @@ describe('executeGovernedAction', () => {
     })
     vi.mocked(nuggets.buildAuthorityRequest).mockReturnValue({
       agent_id: 'a', controller_id: 'c', agent_proof: 'p',
-      action: { tool: 't', parameters_hash: 'h', timestamp: 'ts' }
+      action: { tool: 't', parameters_hash: 'h', timestamp: 'ts', nonce: 'n' }
     })
     vi.mocked(nuggets.evaluateAuthority).mockResolvedValue({
       decision: 'ALLOW', proof_id: 'p', signature: 's', reason_code: null, constraints_evaluated: []
@@ -152,7 +156,7 @@ describe('executeGovernedAction', () => {
 
     const result = await executeGovernedAction({
       tool: 'read_data_record',
-      agent_id: 'a', controller_id: 'c', agent_proof: 'p', parameters_hash: 'h'
+      agent_id: 'a', controller_id: 'c', agent_proof: 'p', parameters_hash: 'h', nonce: 'n'
     })
 
     expect(result.total_latency_ms).toBeGreaterThanOrEqual(0)
