@@ -7,13 +7,16 @@ Total runtime: ~5–6 minutes
 ## PRE-RECORDING SETUP
 
 - Browser open with two tabs ready:
-  - Tab 1: accounts-dev.internal-nuggets.life (logged in to your org)
+  - Tab 1: accounts.nuggets.life (logged in to your org)
   - Tab 2: http://localhost:3030 (entra-demo, not logged in yet)
 - jwt.io open in a third tab
 - Public key PEM ready to paste (see below)
-- `apps/entra-demo` running locally: `yarn dev`
+- Demo app running locally: `npm run dev`
 
-**Public key PEM for jwt.io** (from `accounts-dev.internal-nuggets.life/.well-known/jwks.json`):
+**Public key PEM for jwt.io** — fetch the signing key from the JWKS endpoint of the environment you
+are demoing (`https://accounts.nuggets.life/.well-known/jwks.json`) and convert the `n`/`e` values
+to PEM. The block below is an **example only** and will not verify against a different environment's
+proofs — replace it with the current key:
 ```
 -----BEGIN PUBLIC KEY-----
 MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAosuVYeeZSMtcYD9+Wgja
@@ -117,7 +120,7 @@ The decoded payload appears automatically. Point out the fields:
 Now switch to **Tab 1** (accounts portal). Navigate to:
 
 ```
-https://accounts-dev.internal-nuggets.life/.well-known/jwks.json
+https://accounts.nuggets.life/.well-known/jwks.json
 ```
 
 > "The signing public key is published at the portal's standard well-known JWKS endpoint. This is a public URL — anyone can access it."
@@ -130,7 +133,7 @@ Paste the PEM public key into the verification key field. Show **"Signature Veri
 
 > "Signature verified. Any relying party — a regulator, an auditor, a partner — can independently verify this proof using only the public endpoint. No need to contact Nuggets, no API keys, no special access. That's the difference between a policy decision and a verifiable proof."
 
-**Pre-converted PEM** (from the JWKS endpoint, for convenience):
+**Pre-converted PEM** (example — must match the JWKS of the environment being demoed):
 ```
 -----BEGIN PUBLIC KEY-----
 MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAosuVYeeZSMtcYD9+Wgja
@@ -198,6 +201,6 @@ Point to Layer 1:
 | Issue | Fix |
 |-------|-----|
 | Session expired mid-recording | Sign out, sign back in |
-| Slow authority response | Dev environment — mention it's a dev instance |
-| jwt.io doesn't verify | Ensure you're using the PEM above, not the auth-provider key |
-| Rate limit hit | Restart app: `Ctrl+C` then `yarn dev` |
+| Slow authority response | Network/backend latency — pause briefly, it will resolve |
+| jwt.io doesn't verify | Ensure the PEM matches the JWKS of the environment you're demoing |
+| Rate limit hit | Restart app: `Ctrl+C` then `npm run dev` |

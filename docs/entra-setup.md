@@ -49,7 +49,7 @@ To include group membership in tokens:
 4. Select: `groups`
 5. Click **Add**
 
-## 6. Copy Values to .env.local
+## 6. Copy Values to .env
 
 ```env
 AZURE_TENANT_ID=<Directory (tenant) ID from Overview page>
@@ -59,7 +59,7 @@ AZURE_CLIENT_SECRET=<Client secret Value from step 3>
 
 ## 7. Verify Login
 
-1. Start the demo: `cd apps/entra-demo && yarn dev`
+1. Start the demo: `npm run dev`
 2. Navigate to `http://localhost:3030`
 3. Click **Sign in with Microsoft Entra**
 4. Complete login
