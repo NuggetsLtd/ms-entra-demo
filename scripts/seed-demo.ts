@@ -30,6 +30,9 @@ console.log(`1. CREATE AGENT
    Local Agent ID: entra-demo-agent
    Allowed Capabilities: read_data_record, query_data_status, validate_data_entry
    (Note: do NOT include write_data_record - this is the Nuggets deny scenario)
+   Allowed Targets: LEAVE EMPTY
+   (The demo UI sends no target; a non-empty target list makes every action
+    DENY with TARGET_REQUIRED.)
    Invocation Cap: 100
    Expires: 30 days from now
 

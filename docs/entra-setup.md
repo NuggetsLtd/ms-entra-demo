@@ -17,10 +17,15 @@
 
 ## 2. Configure Authentication
 
+The demo uses the **authorization code flow** (the server exchanges the code for
+tokens via the client secret), so you do **not** need to enable implicit/hybrid
+"ID tokens".
+
 1. Go to **Authentication** in the app registration
-2. Under **Implicit grant and hybrid flows**, check **ID tokens**
-3. Under **Allow public client flows**, select **No**
-4. Click **Save**
+2. Confirm the **Web** platform has redirect URI `http://localhost:3030/api/auth/callback`
+3. Under **Allow public client flows**, select **No** (this is a confidential client)
+4. Leave **Implicit grant and hybrid flows** unchecked
+5. Click **Save**
 
 ## 3. Create Client Secret
 
@@ -51,11 +56,20 @@ To include group membership in tokens:
 
 ## 6. Copy Values to .env
 
+Copy `.env.example` to `.env` and set the Entra values plus a session secret:
+
 ```env
 AZURE_TENANT_ID=<Directory (tenant) ID from Overview page>
 AZURE_CLIENT_ID=<Application (client) ID from Overview page>
 AZURE_CLIENT_SECRET=<Client secret Value from step 3>
+# Required — signs the session cookie. Login fails without it.
+SESSION_SECRET=<random string, min 32 chars: `openssl rand -hex 32`>
 ```
+
+The remaining variables (`NUGGETS_OIDC_ISSUER_URL`, `NUGGETS_AUTHORITY_URL`,
+`DEMO_AGENT_*`, `DEMO_DELEGATION_ID`, `DEMO_CONTROLLER_DID`) configure the Nuggets
+authority side — see [`../README.md`](../README.md) and [`runbook.md`](runbook.md).
+They are only needed for the agent **action buttons**, not for sign-in itself.
 
 ## 7. Verify Login
 
@@ -64,6 +78,11 @@ AZURE_CLIENT_SECRET=<Client secret Value from step 3>
 3. Click **Sign in with Microsoft Entra**
 4. Complete login
 5. Verify redirect to `/demo` with user context displayed
+
+> Sign-in only needs the `AZURE_*` + `SESSION_SECRET` values above. The three
+> action buttons additionally require the Nuggets/agent vars and a delegation —
+> without them, an action returns "Agent execution failed". See the runbook for
+> provisioning the agent + delegation.
 
 ## Production Redirect URIs
 
