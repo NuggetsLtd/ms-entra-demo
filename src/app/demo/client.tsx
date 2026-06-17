@@ -15,10 +15,12 @@ type DisplayResult = ApiResult | ErrorResult
 export function DemoClient({ entra, agentId }: { entra: EntraUserContext; agentId: string }) {
   const [result, setResult] = useState<DisplayResult | null>(null)
   const [loading, setLoading] = useState(false)
+  const [context, setContext] = useState<{ tool: string; expected: 'ALLOW' | 'DENY' } | null>(null)
 
-  async function handleExecute(tool: string, intent: string) {
+  async function handleExecute(tool: string, intent: string, expectedDecision: 'ALLOW' | 'DENY') {
     setLoading(true)
     setResult(null)
+    setContext({ tool, expected: expectedDecision })
     try {
       const res = await fetch('/api/agent/execute', {
         method: 'POST',
@@ -55,7 +57,7 @@ export function DemoClient({ entra, agentId }: { entra: EntraUserContext; agentI
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
         <IdentityPanel entra={entra} agentId={agentId} />
         <ActionButtons loading={loading} onExecute={handleExecute} />
-        <DecisionPanel result={result} />
+        <DecisionPanel result={result} expected={context?.expected} tool={context?.tool} />
         <ProofViewer nuggets={result && 'nuggets_decision' in result ? result.nuggets_decision ?? null : null} />
       </div>
 

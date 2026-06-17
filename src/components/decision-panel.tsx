@@ -94,7 +94,62 @@ function isError(r: DisplayResult): r is ErrorResult {
   return 'error' in r
 }
 
-export function DecisionPanel({ result }: { result: DisplayResult | null }) {
+// When an action that should ALLOW comes back DENY, the cause is almost always
+// a delegation that doesn't match what the demo sends. Map the reason code to a
+// concrete fix so the operator doesn't have to guess.
+function diagnoseUnexpectedDeny(result: GovernedResult, tool?: string): string {
+  const t = tool ? `"${tool}"` : 'this capability'
+
+  if (result.denied_by === 'toolkit-policy') {
+    return `${t} was blocked by the local policy sandbox (src/lib/policies/demo-policy.yaml) — it must be listed under "allowed" and not "denied".`
+  }
+
+  const reason = result.nuggets_decision?.reason_code
+  switch (reason) {
+    case 'TOOL_NOT_IN_SCOPE':
+    case 'ALLOWED_CAPABILITIES_INVALID':
+      return `The agent's delegation doesn't grant ${t}. In the Nuggets portal, add ${t} to the delegation's Allowed Capabilities.`
+    case 'TARGET_REQUIRED':
+    case 'TARGET_NOT_IN_SCOPE':
+    case 'ALLOWED_TARGETS_INVALID':
+      return `The delegation has a non-empty Allowed Targets list, but the demo sends no target. Set the delegation's Allowed Targets to empty.`
+    case 'DELEGATION_NOT_FOUND':
+    case 'DELEGATION_RESOLUTION_FAILED':
+      return `Delegation not found — check DEMO_DELEGATION_ID points at an active delegation.`
+    case 'DELEGATION_AGENT_MISMATCH':
+      return `This delegation belongs to a different agent — check DEMO_AGENT_DID matches the delegation's remote agent.`
+    case 'DELEGATION_EXPIRED':
+    case 'EXPIRY_DATE_INVALID':
+      return `The delegation has expired — create a new one (or clear its expiry).`
+    case 'DELEGATION_REVOKED':
+      return `The delegation was revoked — create a new one.`
+    default:
+      if (reason?.startsWith('CAP_EXCEEDED')) {
+        return `The delegation's invocation cap is exhausted — raise the cap or create a new delegation.`
+      }
+      return `Check the agent's delegation grants ${t} and leaves Allowed Targets empty.`
+  }
+}
+
+const hintBox: React.CSSProperties = {
+  marginTop: '1rem',
+  padding: '0.75rem 0.9rem',
+  borderRadius: 6,
+  background: '#fffbeb',
+  border: '1px solid #fde68a',
+  fontSize: '0.82rem',
+  color: '#92400e',
+}
+
+export function DecisionPanel({
+  result,
+  expected,
+  tool,
+}: {
+  result: DisplayResult | null
+  expected?: 'ALLOW' | 'DENY' | null
+  tool?: string
+}) {
   if (!result) {
     return (
       <div style={{ ...card, textAlign: 'center', color: '#9ca3af', padding: '2.5rem' }}>
@@ -182,6 +237,12 @@ export function DecisionPanel({ result }: { result: DisplayResult | null }) {
           )}
         </div>
       </div>
+
+      {expected === 'ALLOW' && result.outcome === 'DENY' && (
+        <div style={hintBox}>
+          <strong>Expected ALLOW, got DENY.</strong> {diagnoseUnexpectedDeny(result, tool)}
+        </div>
+      )}
     </div>
   )
 }

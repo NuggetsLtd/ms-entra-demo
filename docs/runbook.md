@@ -27,6 +27,27 @@ npx tsx scripts/seed-demo.ts
 
 This will output the values needed for `.env`.
 
+#### Delegation settings (must match what the demo sends)
+
+The demo's three buttons send the tools `read_data_record`, `write_data_record`,
+and `delete_data_records` with **no target**. For the scenarios to play out as
+designed, create the delegation (Nuggets portal → **AI → Delegations**) like this:
+
+| Setting | Value | Why |
+|---------|-------|-----|
+| **Remote Agent** | the demo agent's DID (`DEMO_AGENT_DID`) | the agent that signs the proofs |
+| **Allowed Capabilities** | `read_data_record` (± `query_data_status`, `validate_data_entry`) | makes **Read Data Record → ALLOW** |
+| — exclude | `write_data_record` | makes **Write Data Record → DENY (Nuggets)** |
+| **Allowed Targets** | **empty** | the demo sends no target; a non-empty list forces `TARGET_REQUIRED` denials on every action |
+| **Invocation cap** | e.g. 1000 | demo headroom |
+
+`delete_data_records` is denied by the local policy sandbox
+(`src/lib/policies/demo-policy.yaml`), so it never reaches Nuggets — that's the
+**Delete Data Records → DENY (Toolkit)** scenario.
+
+> If an action you expect to ALLOW comes back DENY, the demo page shows a hint
+> with the specific delegation setting to fix (it reads the Nuggets `reason_code`).
+
 ### 3. Configure `.env`
 
 Copy `.env.example` to `.env` in the repo root and fill in:
