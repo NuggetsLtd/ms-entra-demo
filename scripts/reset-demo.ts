@@ -4,14 +4,14 @@
 console.log(`=== Entra Demo Reset ===
 
 1. RATE LIMITS (in-memory)
-   Restart the entra-demo app: ctrl+c then yarn dev
+   Restart the entra-demo app: Ctrl+C then npm run dev
 
 2. DELEGATION CAPS
    If invocation cap is exhausted:
    - Go to the accounts portal > AI > Delegations
    - Revoke the current delegation
    - Create a new one with the same settings
-   - Update DEMO_DELEGATION_ID in .env.local
+   - Update DEMO_DELEGATION_ID in .env
 
 3. ENTRA SESSION
    Sign out and sign back in, or clear browser cookies

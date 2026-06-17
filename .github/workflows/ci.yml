@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited]
+
+jobs:
+  build:
+    name: Typecheck, test, build
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: ["20", "22"]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Install
+        run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Test
+        run: npm run test:ci
+      - name: Build
+        # The build only needs a session secret to be present; the value is
+        # irrelevant for a typecheck/compile pass.
+        env:
+          SESSION_SECRET: ci-placeholder-session-secret-ci-placeholder
+        run: npm run build
+
+  audit:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install
+        run: npm ci
+      - name: Audit (fail on high+)
+        # Gate on high/critical only. A residual `postcss` moderate is pulled
+        # transitively by Next.js and has no patched release in range yet; it is
+        # tracked by Dependabot and cleared when Next ships a fix.
+        run: npm audit --audit-level=high

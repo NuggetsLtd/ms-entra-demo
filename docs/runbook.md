@@ -25,11 +25,11 @@ Run the seed script to create the demo agent DID, controller DID, delegation, an
 npx tsx scripts/seed-demo.ts
 ```
 
-This will output the values needed for `.env.local`.
+This will output the values needed for `.env`.
 
-### 3. Configure `.env.local`
+### 3. Configure `.env`
 
-Create `apps/entra-demo/.env.local` with:
+Copy `.env.example` to `.env` in the repo root and fill in:
 
 ```bash
 # Entra OIDC (from Azure app registration)
@@ -40,8 +40,8 @@ AZURE_CLIENT_SECRET=<client secret value from Entra>
 # Session signing (min 32 chars)
 SESSION_SECRET=<random string, min 32 characters>
 
-# Nuggets authority service
-NUGGETS_AUTHORITY_URL=http://localhost:3019
+# Nuggets authority service (production default; use http://localhost:3019 for a local backend)
+NUGGETS_AUTHORITY_URL=https://accounts.nuggets.life
 
 # Demo agent identity (from seed script output)
 DEMO_AGENT_DID=<did:nuggets:agent:... from seed>
@@ -65,8 +65,7 @@ DEMO_AGENT_JWK=<RS256 private key JWK JSON string from seed>
 ### 4. Start the App
 
 ```bash
-cd apps/entra-demo
-yarn dev
+npm run dev
 ```
 
 App runs on http://localhost:3030.
@@ -141,7 +140,7 @@ Point out:
 
 ## Reset Between Demos
 
-- **Restart the app** to clear in-memory rate limit counters: `Ctrl+C` then `yarn dev`
+- **Restart the app** to clear in-memory rate limit counters: `Ctrl+C` then `npm run dev`
 - **Delegation caps**: the seed script configures 100 max invocations, unlikely to need reset during a demo session
 - **Browser**: sign out via the "Sign out" link or clear cookies for a fresh login flow
 
@@ -155,7 +154,7 @@ Point out:
 | "Authority evaluation failed: 404" | Missing delegation | Re-run `scripts/seed-demo.ts` |
 | All three actions return DENY | Rate limit hit (10/min) | Restart the app to clear counters |
 | `DEMO_AGENT_JWK` parse error | Malformed JSON in env | Ensure the JWK is a single-line JSON string (no newlines) |
-| Next.js build errors | Missing env vars | Check all `.env.local` values are set |
+| Next.js build errors | Missing env vars | Check all `.env` values are set |
 | "MSAL" auth errors | Tenant/client mismatch | Verify `AZURE_TENANT_ID` and `AZURE_CLIENT_ID` match your Entra registration |
 | Toolkit allows but Nuggets errors | Network issue to authority | Check `NUGGETS_AUTHORITY_URL` is reachable |
 

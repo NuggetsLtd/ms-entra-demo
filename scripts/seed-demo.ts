@@ -19,7 +19,7 @@ console.log(`1. CREATE AGENT
    Name: "Entra Demo Agent"
    Download the JWK private key file
 
-   Save to .env.local:
+   Save to .env:
      DEMO_AGENT_DID=<the agent DID shown after creation>
      DEMO_AGENT_JWK=<paste the JWK JSON from the downloaded file>
 
@@ -28,17 +28,17 @@ console.log(`1. CREATE AGENT
    Click "Create Delegation"
    Remote Agent DID: <the agent DID from step 1>
    Local Agent ID: entra-demo-agent
-   Allowed Capabilities: check_kyc_status, get_credential_status, verify_document
-   (Note: do NOT include initiate_kyc_verification - this is the deny scenario)
+   Allowed Capabilities: read_data_record, query_data_status, validate_data_entry
+   (Note: do NOT include write_data_record - this is the Nuggets deny scenario)
    Invocation Cap: 100
    Expires: 30 days from now
 
-   Save to .env.local:
+   Save to .env:
      DEMO_DELEGATION_ID=<the delegation ID>
      DEMO_CONTROLLER_DID=<the organisation's DID>
 
 3. VERIFY
-   Start the demo app: cd apps/entra-demo && yarn dev
+   Start the demo app: npm run dev
    Navigate to http://localhost:3030
    Sign in with Entra
    Test each of the three actions
