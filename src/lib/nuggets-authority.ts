@@ -1,5 +1,6 @@
 import crypto from 'node:crypto'
 import { getAuthorityAccessToken } from './oidc-client'
+import { requireEnv } from './env'
 
 export type AuthorityRequest = {
   agent_id: string
@@ -61,7 +62,7 @@ export function buildAuthorityRequest(input: {
 export async function evaluateAuthority(
   request: AuthorityRequest
 ): Promise<AuthorityResponse> {
-  const url = `${process.env.NUGGETS_AUTHORITY_URL}/api/authority/evaluate`
+  const url = `${requireEnv('NUGGETS_AUTHORITY_URL').replace(/\/+$/, '')}/api/authority/evaluate`
   const token = await getAuthorityAccessToken()
   const res = await fetch(url, {
     method: 'POST',

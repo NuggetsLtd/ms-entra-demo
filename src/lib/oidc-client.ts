@@ -1,5 +1,6 @@
 import * as jose from 'jose'
 import crypto from 'node:crypto'
+import { requireEnv } from './env'
 
 // The Nuggets Authority endpoint requires an OIDC client-credentials access
 // token (scope `authority.evaluate`) on every call, in addition to the
@@ -33,13 +34,10 @@ export async function getAuthorityAccessToken(): Promise<string> {
     return cached.token
   }
 
-  const issuer = process.env.NUGGETS_OIDC_ISSUER_URL?.replace(/\/+$/, '')
-  if (!issuer) {
-    throw new Error('NUGGETS_OIDC_ISSUER_URL is not set')
-  }
-  const authorityBase = process.env.NUGGETS_AUTHORITY_URL!.replace(/\/+$/, '')
-  const clientId = extractClientId(process.env.DEMO_AGENT_DID!)
-  const privateKey = await jose.importJWK(JSON.parse(process.env.DEMO_AGENT_JWK!), 'RS256')
+  const issuer = requireEnv('NUGGETS_OIDC_ISSUER_URL').replace(/\/+$/, '')
+  const authorityBase = requireEnv('NUGGETS_AUTHORITY_URL').replace(/\/+$/, '')
+  const clientId = extractClientId(requireEnv('DEMO_AGENT_DID'))
+  const privateKey = await jose.importJWK(JSON.parse(requireEnv('DEMO_AGENT_JWK')), 'RS256')
   const tokenEndpoint = `${issuer}/token`
 
   const clientAssertion = await new jose.SignJWT({})
