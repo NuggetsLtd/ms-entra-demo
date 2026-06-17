@@ -1,3 +1,4 @@
+import crypto from 'node:crypto'
 import { NextRequest, NextResponse } from 'next/server'
 import { getSession } from '@/lib/session'
 import { executeGovernedAction } from '@/lib/governed-runtime'
@@ -35,13 +36,11 @@ export async function POST(request: NextRequest) {
   const delegationId = process.env.DEMO_DELEGATION_ID!
 
   try {
+    // One nonce per request, bound into both the agent_proof and the action
+    // so the backend can verify the proof belongs to this exact call.
+    const nonce = crypto.randomUUID()
     const parametersHash = hashParameters(parameters ?? {})
-    const agentProof = await signAgentProof({
-      agent_id: agentId,
-      tool,
-      parameters_hash: parametersHash,
-      timestamp: new Date().toISOString(),
-    })
+    const agentProof = await signAgentProof({ agent_id: agentId, nonce })
 
     const result = await executeGovernedAction({
       tool,
@@ -50,6 +49,7 @@ export async function POST(request: NextRequest) {
       delegation_id: delegationId,
       agent_proof: agentProof,
       parameters_hash: parametersHash,
+      nonce,
       intent,
     })
 

@@ -18,6 +18,9 @@ export async function executeGovernedAction(input: {
   delegation_token?: string
   agent_proof: string
   parameters_hash: string
+  // Per-request nonce, shared with the agent_proof so the backend can bind
+  // the proof to this action.
+  nonce: string
   intent?: string
   target?: string
 }): Promise<GovernedResult> {
@@ -50,6 +53,7 @@ export async function executeGovernedAction(input: {
     delegation_token: input.delegation_token,
     agent_proof: input.agent_proof,
     parameters_hash: input.parameters_hash,
+    nonce: input.nonce,
     intent: input.intent,
     target: input.target,
   })

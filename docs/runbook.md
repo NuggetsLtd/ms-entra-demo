@@ -43,6 +43,9 @@ SESSION_SECRET=<random string, min 32 characters>
 # Nuggets authority service (production default; use http://localhost:3019 for a local backend)
 NUGGETS_AUTHORITY_URL=https://accounts.nuggets.life
 
+# Nuggets OIDC issuer — mints the agent's authority access token (Bearer)
+NUGGETS_OIDC_ISSUER_URL=https://auth.nuggets.life
+
 # Demo agent identity (from seed script output)
 DEMO_AGENT_DID=<did:nuggets:agent:... from seed>
 DEMO_CONTROLLER_DID=<did:nuggets:controller:... from seed>
@@ -57,10 +60,11 @@ DEMO_AGENT_JWK=<RS256 private key JWK JSON string from seed>
 | `AZURE_CLIENT_SECRET` | Entra client secret (not the secret ID) |
 | `SESSION_SECRET` | Random string (min 32 chars) used to sign session JWTs |
 | `NUGGETS_AUTHORITY_URL` | Base URL of the Nuggets authority evaluation endpoint |
-| `DEMO_AGENT_DID` | DID of the demo AI agent |
-| `DEMO_CONTROLLER_DID` | DID of the human controller who delegated authority |
+| `NUGGETS_OIDC_ISSUER_URL` | Nuggets OIDC issuer that mints the agent's authority access token (Bearer) |
+| `DEMO_AGENT_DID` | DID of the demo AI agent — must be the delegation's **remote agent** |
+| `DEMO_CONTROLLER_DID` | DID of the controller (organisation/user) who delegated authority |
 | `DEMO_DELEGATION_ID` | ID of the delegation credential binding agent to controller |
-| `DEMO_AGENT_JWK` | RS256 private key for signing agent proofs (JSON string) |
+| `DEMO_AGENT_JWK` | RS256 private key for the agent (signs both the access-token assertion and agent proofs) |
 
 ### 4. Start the App
 

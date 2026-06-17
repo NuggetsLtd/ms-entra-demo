@@ -92,7 +92,15 @@ Required env (`.env`):
 | `AZURE_TENANT_ID` / `AZURE_CLIENT_ID` / `AZURE_CLIENT_SECRET` | Entra app registration |
 | `SESSION_SECRET` | ≥32 chars, signs the session JWT |
 | `NUGGETS_AUTHORITY_URL` | Nuggets Authority endpoint (e.g. `https://accounts.nuggets.life`) |
+| `NUGGETS_OIDC_ISSUER_URL` | Nuggets OIDC issuer (e.g. `https://auth.nuggets.life`) — mints the agent's authority access token |
 | `DEMO_AGENT_DID` / `DEMO_AGENT_JWK` / `DEMO_DELEGATION_ID` / `DEMO_CONTROLLER_DID` | Demo agent identity + delegation |
+
+The agent authenticates to the Authority with **two** credentials per call: an OIDC
+client-credentials **access token** (fetched from `NUGGETS_OIDC_ISSUER_URL` using the agent's
+key, scope `authority.evaluate`) sent as a `Bearer` token, plus a per-request **`agent_proof`**
+JWS signed by the same key. `DEMO_AGENT_DID` must be the delegation's **remote agent** DID — the
+agent the delegation was issued to — and `DEMO_AGENT_JWK` its private key. `DEMO_CONTROLLER_DID`
+is the controller (the delegating organisation/user).
 
 The Entra redirect URI must be `http://localhost:3030/api/auth/callback` — see
 [`docs/entra-setup.md`](docs/entra-setup.md) for the full app-registration walkthrough.
