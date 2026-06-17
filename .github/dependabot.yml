@@ -8,9 +8,15 @@ updates:
     labels:
       - "dependencies"
     groups:
+      # Batch only minor + patch updates. Major bumps come as separate,
+      # individually-reviewable PRs (a grouped major bump — e.g. TypeScript
+      # 6.0 — breaks the build and blocks the whole group).
       npm-dependencies:
         patterns:
           - "*"
+        update-types:
+          - "minor"
+          - "patch"
 
   - package-ecosystem: "github-actions"
     directory: "/"
