@@ -74,7 +74,7 @@ see [`NuggetsLtd/langchain-nuggets`](https://github.com/NuggetsLtd/langchain-nug
 
 ## Prerequisites
 
-- Node.js ≥ 20
+- Node.js ≥ 20.9 (required by `next@16.2`)
 - A Microsoft Entra ID app registration — see [`docs/entra-setup.md`](docs/entra-setup.md)
 - Access to a Nuggets Authority endpoint (production default `https://accounts.nuggets.life`)
 
