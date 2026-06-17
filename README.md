@@ -17,8 +17,7 @@ action is checked — first against operational policy, then against the Nuggets
 decision is backed by a signed, independently verifiable proof. Actions outside the delegation never
 run: the runtime **fails closed**.
 
-> Extracted from the `NuggetsLtd/nuggets` monorepo into its own repo. No internal `@nuggetslife/*`
-> dependencies — `npm install` and go.
+> No private dependencies to configure — `npm install` and go.
 
 ## What it demonstrates
 
