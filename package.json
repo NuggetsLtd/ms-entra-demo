@@ -12,17 +12,17 @@
     "test:ci": "vitest run"
   },
   "dependencies": {
-    "@azure/msal-node": "^5.2.5",
+    "@azure/msal-node": "^5.4.3",
     "jose": "^5.8.0",
-    "next": "^16.2.9",
-    "react": "19.2.0",
-    "react-dom": "19.2.0",
+    "next": "^16.2.12",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
     "yaml": "^2.6.0"
   },
   "devDependencies": {
     "@types/node": "^24.12.4",
-    "@types/react": "^19.0.0",
+    "@types/react": "^19.2.18",
     "typescript": "5.7.3",
-    "vitest": "^4.1.9"
+    "vitest": "^4.1.10"
   }
 }
